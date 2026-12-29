@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ShiftLedger — Daily Attendance &amp; Salary Tracker</title>
+    <meta
+      name="description"
+      content="Minimalist, colorful daily job attendance, overtime, and salary tracker with Friday-to-Thursday weekly shift cycles, local per-month storage, dark/light mode, and JSON backup."
+    />
+    <meta property="og:title" content="ShiftLedger — Daily Attendance &amp; Salary Tracker" />
+    <meta
+      property="og:description"
+      content="Minimalist, colorful daily job attendance, overtime, and salary tracker with Friday-to-Thursday weekly shift cycles, local per-month storage, dark/light mode, and JSON backup."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('shiftlog_prefs_v1');
+          var prefs = raw ? JSON.parse(raw) : null;
+          var theme = prefs && prefs.theme;
+          if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4F7FB] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-indigo-200 selection:text-indigo-950 dark:selection:bg-indigo-800 dark:selection:text-indigo-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

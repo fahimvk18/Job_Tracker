@@ -1,0 +1,6 @@
+{
+  "name": "ShiftLedger — Daily Attendance & Salary Tracker",
+  "description": "Minimalist, colorful daily job attendance, overtime, and salary tracker with Friday-to-Thursday weekly shift cycles, local per-month storage, dark/light mode, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
